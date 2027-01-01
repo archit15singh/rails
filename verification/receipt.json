@@ -1,0 +1,180 @@
+{
+  "base": "75b4c54308819233d7cc917e717e1a8d88c6931e",
+  "candidate": "624c91fbb42f01a03e13a611876a4a50728a4822",
+  "contract_sha256": "cf9c9ddf1f95241fb3c49b0941fb0387806ff0d76aac53426fccc7ce0b150cf5",
+  "regression_paths": [
+    "activerecord/test/cases/adapters/postgresql/transaction_test.rb"
+  ],
+  "command": [
+    "bash",
+    "-c",
+    "bash \"$RAILS_TEST_RUN/check\" deferred"
+  ],
+  "before": {
+    "exit": 7,
+    "expected_exit": 7,
+    "signal": "Unexpected rollback or warning: trigger, deferred_key",
+    "signal_observed": true,
+    "log": "before.log",
+    "log_sha256": "2ebdb0caab964acc0ee80c501edde8dee0ad3057d14604bded78927ab7ee939f",
+    "passed": true
+  },
+  "after": {
+    "exit": 0,
+    "expected_exit": 0,
+    "signal": "All controls passed without redundant rollback",
+    "signal_observed": true,
+    "log": "after.log",
+    "log_sha256": "aae7ac0300a6fbe1f5976c7f2e99432eb59a5dd9c77fce5cd5eff236435bb255",
+    "passed": true
+  },
+  "readiness": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "live_entrypoint": "PostgreSQL COMMIT with a deferred trigger and a deferred unique constraint",
+    "setup": {
+      "baseline": {
+        "exit": 0,
+        "expected_exit": 0,
+        "signal": "Database and source revision verified",
+        "signal_observed": true,
+        "log": "baseline-setup.log",
+        "log_sha256": "ec7e38ca29c373feaeea79375b95d064624ceaa68188e9a0e9f3ea415fa6d4d1",
+        "passed": true,
+        "name": "Load the checked-out Active Record adapter against PostgreSQL",
+        "command": [
+          "bash",
+          "-c",
+          "bash \"$RAILS_TEST_RUN/check\" setup"
+        ]
+      },
+      "candidate": {
+        "exit": 0,
+        "expected_exit": 0,
+        "signal": "Database and source revision verified",
+        "signal_observed": true,
+        "log": "candidate-setup.log",
+        "log_sha256": "999859c85eae81247fc45d81ecb38a157d1905837d011f3ddd6b7b60ae72092f",
+        "passed": true,
+        "name": "Load the checked-out Active Record adapter against PostgreSQL",
+        "command": [
+          "bash",
+          "-c",
+          "bash \"$RAILS_TEST_RUN/check\" setup"
+        ]
+      }
+    },
+    "controls": {
+      "baseline": [
+        {
+          "exit": 0,
+          "expected_exit": 0,
+          "signal": "All controls passed without redundant rollback",
+          "signal_observed": true,
+          "log": "baseline-control-1.log",
+          "log_sha256": "72491a4fae8da2c45a63a789827034c376b8ed91579d5ac9975dd69a0c3ae606",
+          "passed": true,
+          "name": "Persist a normal commit and reuse the connection",
+          "command": [
+            "bash",
+            "-c",
+            "bash \"$RAILS_TEST_RUN/check\" ordinary"
+          ]
+        },
+        {
+          "exit": 0,
+          "expected_exit": 0,
+          "signal": "All controls passed without redundant rollback",
+          "signal_observed": true,
+          "log": "baseline-control-2.log",
+          "log_sha256": "90924122e45f777642fb86108bde9e8df730ba53d82a91976fe817c4715f388f",
+          "passed": true,
+          "name": "Roll back an explicit abort without callbacks firing twice",
+          "command": [
+            "bash",
+            "-c",
+            "bash \"$RAILS_TEST_RUN/check\" explicit"
+          ]
+        },
+        {
+          "exit": 0,
+          "expected_exit": 0,
+          "signal": "All controls passed without redundant rollback",
+          "signal_observed": true,
+          "log": "baseline-control-3.log",
+          "log_sha256": "b0935eb4288ae1ef2133c5b20611530a424d8c0ac1d467f27d5775983ecf544d",
+          "passed": true,
+          "name": "Roll back immediate constraint errors and callback failures",
+          "command": [
+            "bash",
+            "-c",
+            "bash \"$RAILS_TEST_RUN/check\" failure"
+          ]
+        }
+      ],
+      "candidate": [
+        {
+          "exit": 0,
+          "expected_exit": 0,
+          "signal": "All controls passed without redundant rollback",
+          "signal_observed": true,
+          "log": "candidate-control-1.log",
+          "log_sha256": "72491a4fae8da2c45a63a789827034c376b8ed91579d5ac9975dd69a0c3ae606",
+          "passed": true,
+          "name": "Persist a normal commit and reuse the connection",
+          "command": [
+            "bash",
+            "-c",
+            "bash \"$RAILS_TEST_RUN/check\" ordinary"
+          ]
+        },
+        {
+          "exit": 0,
+          "expected_exit": 0,
+          "signal": "All controls passed without redundant rollback",
+          "signal_observed": true,
+          "log": "candidate-control-2.log",
+          "log_sha256": "90924122e45f777642fb86108bde9e8df730ba53d82a91976fe817c4715f388f",
+          "passed": true,
+          "name": "Roll back an explicit abort without callbacks firing twice",
+          "command": [
+            "bash",
+            "-c",
+            "bash \"$RAILS_TEST_RUN/check\" explicit"
+          ]
+        },
+        {
+          "exit": 0,
+          "expected_exit": 0,
+          "signal": "All controls passed without redundant rollback",
+          "signal_observed": true,
+          "log": "candidate-control-3.log",
+          "log_sha256": "b0935eb4288ae1ef2133c5b20611530a424d8c0ac1d467f27d5775983ecf544d",
+          "passed": true,
+          "name": "Roll back immediate constraint errors and callback failures",
+          "command": [
+            "bash",
+            "-c",
+            "bash \"$RAILS_TEST_RUN/check\" failure"
+          ]
+        }
+      ]
+    },
+    "suite": {
+      "exit": 0,
+      "expected_exit": 0,
+      "signal": "0 failures, 0 errors, 0 skips",
+      "signal_observed": true,
+      "log": "suite.log",
+      "log_sha256": "ba4162ba1b125ee557e52b6c2a5b6f97705cdc5fbed9631dedd077f8ca6b61b3",
+      "passed": true,
+      "name": "PostgreSQL transactions, interruptions, callbacks and Ractor connections",
+      "command": [
+        "bash",
+        "-c",
+        "bash \"$RAILS_TEST_RUN/check\" suite"
+      ]
+    },
+    "exclusions": {}
+  },
+  "verdict": "verified"
+}

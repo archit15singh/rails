@@ -1,0 +1,4 @@
+Rails 8.2.0.alpha, pg 1.7.1, server 160016
+{"test":"trigger","body_completed":true,"sql":[["BEGIN",2,null],["COMMIT",0,"ActiveRecord::StatementInvalid"],["ROLLBACK",0,null]],"notices":[["25P01","WARNING:  there is no transaction in progress"]],"error":"ActiveRecord::StatementInvalid","cause":"PG::RaiseException","rolled_back":1,"committed":0,"new_record":true,"persisted":0}
+{"test":"deferred_key","body_completed":true,"sql":[["BEGIN",2,null],["COMMIT",0,"ActiveRecord::RecordNotUnique"],["ROLLBACK",0,null]],"notices":[["25P01","WARNING:  there is no transaction in progress"]],"error":"ActiveRecord::RecordNotUnique","cause":"PG::UniqueViolation","rolled_back":1,"committed":0,"new_record":true,"persisted":0}
+Unexpected rollback or warning: trigger, deferred_key

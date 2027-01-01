@@ -1,0 +1,4 @@
+Rails 8.2.0.alpha, pg 1.7.1, server 160016
+{"test":"trigger","body_completed":true,"sql":[["BEGIN",2,null],["COMMIT",0,"ActiveRecord::StatementInvalid"]],"notices":[],"error":"ActiveRecord::StatementInvalid","cause":"PG::RaiseException","rolled_back":1,"committed":0,"new_record":true,"persisted":0}
+{"test":"deferred_key","body_completed":true,"sql":[["BEGIN",2,null],["COMMIT",0,"ActiveRecord::RecordNotUnique"]],"notices":[],"error":"ActiveRecord::RecordNotUnique","cause":"PG::UniqueViolation","rolled_back":1,"committed":0,"new_record":true,"persisted":0}
+All controls passed without redundant rollback
