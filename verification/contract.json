@@ -1,0 +1,79 @@
+{
+  "base": "75b4c54308819233d7cc917e717e1a8d88c6931e",
+  "candidate": "906e45e5069502460f9fcf0cb07d059432cf3b99",
+  "allowed_paths": [
+    "activerecord/lib/active_record/connection_adapters/postgresql/database_statements.rb",
+    "activerecord/test/cases/adapters/postgresql/transaction_test.rb"
+  ],
+  "regression_paths": [
+    "activerecord/test/cases/adapters/postgresql/transaction_test.rb"
+  ],
+  "command": [
+    "bash",
+    "-c",
+    "bash \"$RAILS_TEST_RUN/check\" deferred"
+  ],
+  "before": {
+    "exit": 7,
+    "contains": "Unexpected rollback or warning: trigger, deferred_key"
+  },
+  "after": {
+    "exit": 0,
+    "contains": "All controls passed without redundant rollback"
+  },
+  "timeout_seconds": 180,
+  "readiness": {
+    "live_entrypoint": "PostgreSQL COMMIT with a deferred trigger and a deferred unique constraint",
+    "setup": {
+      "name": "Load the checked-out Active Record adapter against PostgreSQL",
+      "command": [
+        "bash",
+        "-c",
+        "bash \"$RAILS_TEST_RUN/check\" setup"
+      ],
+      "contains": "Database and source revision verified"
+    },
+    "controls": [
+      {
+        "name": "Persist a normal commit and reuse the connection",
+        "command": [
+          "bash",
+          "-c",
+          "bash \"$RAILS_TEST_RUN/check\" ordinary"
+        ],
+        "contains": "All controls passed without redundant rollback",
+        "kind": "normal"
+      },
+      {
+        "name": "Roll back an explicit abort without callbacks firing twice",
+        "command": [
+          "bash",
+          "-c",
+          "bash \"$RAILS_TEST_RUN/check\" explicit"
+        ],
+        "contains": "All controls passed without redundant rollback",
+        "kind": "boundary"
+      },
+      {
+        "name": "Roll back immediate constraint errors and callback failures",
+        "command": [
+          "bash",
+          "-c",
+          "bash \"$RAILS_TEST_RUN/check\" failure"
+        ],
+        "contains": "All controls passed without redundant rollback",
+        "kind": "failure"
+      }
+    ],
+    "exclusions": {},
+    "suite": {
+      "name": "PostgreSQL transaction, interruption and callback tests",
+      "command": [
+        "bash",
+        "-c",
+        "bash \"$RAILS_TEST_RUN/check\" suite"
+      ],
+      "contains": "0 failures, 0 errors, 0 skips"
+    }
+  }
+}

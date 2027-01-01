@@ -1,0 +1,27 @@
+set -euo pipefail
+root=$PWD
+cd "${RAILS_TEST_RUN:?}"
+source ruby-env
+source db-env
+export ARCONN=postgresql PARALLEL_WORKERS=1
+export RUBYLIB="$root/activerecord/lib:$root/activemodel/lib:$root/activesupport/lib"
+test "$(psql -X -At postgres -c 'show data_directory')" = "$PWD/data"
+cd "$root"
+case "$1" in
+  setup)
+    git rev-parse HEAD
+    bundle check > /dev/null
+    bundle exec ruby -ractive_record -rpg -e 'abort unless $LOADED_FEATURES.include?(File.expand_path("activerecord/lib/active_record.rb")); puts "Ruby #{RUBY_VERSION}, driver #{PG::VERSION}, Active Record #{ActiveRecord.version}"'
+    psql -X -At postgres -c 'select version()' |cut -d, -f1
+    echo "Database and source revision verified"
+    ;;
+  deferred) bundle exec ruby "$RAILS_TEST_RUN/replay.rb" trigger deferred_key ;;
+  ordinary) bundle exec ruby "$RAILS_TEST_RUN/replay.rb" success ;;
+  explicit) bundle exec ruby "$RAILS_TEST_RUN/replay.rb" explicit ;;
+  failure) bundle exec ruby "$RAILS_TEST_RUN/replay.rb" statement callback ;;
+  suite)
+    cd activerecord
+    bundle exec ruby -Itest -e 'ARGV.shift(Integer(ARGV.shift)).each { |f| require File.expand_path(f) }' 7 test/cases/adapters/postgresql/{transaction,interrupted_transaction,interrupted_query,transaction_nested,deferred_constraints}_test.rb test/cases/{transactions,transaction_callbacks}_test.rb --seed 41723
+    ;;
+  *) exit 67 ;;
+esac

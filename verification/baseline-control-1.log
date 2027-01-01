@@ -1,0 +1,3 @@
+Rails 8.2.0.alpha, pg 1.7.1, server 160016
+{"test":"success","body_completed":true,"sql":[["BEGIN",2,null],["COMMIT",0,null]],"notices":[],"error":null,"cause":null,"rolled_back":0,"committed":1,"new_record":false,"persisted":1}
+All controls passed without redundant rollback

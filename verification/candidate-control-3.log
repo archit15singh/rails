@@ -1,0 +1,4 @@
+Rails 8.2.0.alpha, pg 1.7.1, server 160016
+{"test":"statement","body_completed":false,"sql":[["BEGIN",2,null],["ROLLBACK",0,null]],"notices":[],"error":"ActiveRecord::RecordNotUnique","cause":"PG::UniqueViolation","rolled_back":1,"committed":0,"new_record":true,"persisted":0}
+{"test":"callback","body_completed":true,"sql":[["BEGIN",2,null],["ROLLBACK",0,null]],"notices":[],"error":"RuntimeError","cause":null,"rolled_back":1,"committed":0,"new_record":true,"persisted":0}
+All controls passed without redundant rollback
